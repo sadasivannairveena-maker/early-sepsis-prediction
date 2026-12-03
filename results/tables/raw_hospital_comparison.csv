@@ -1,0 +1,13 @@
+,Set A,Set B
+Total patients,20336.0,20000.0
+Fewer than 24 records,4499.0,5176.0
+ICULOS misalignment,7497.0,1296.0
+Duplicate ICU hours,0.0,0.0
+Incomplete observation window,7802.0,1806.0
+Incomplete outcome window,4128.0,5141.0
+Invalid labels,0.0,0.0
+Ever positive,1790.0,1142.0
+Early positive,574.0,398.0
+Outcome positive,541.0,255.0
+Mean recorded hours,38.85793666404406,38.09975
+Median recorded hours,39.0,38.0

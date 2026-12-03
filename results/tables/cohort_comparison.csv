@@ -1,0 +1,4 @@
+Cohort definition,Patients,Positives,Negatives,Positive rate (%)
+Basic eligibility,15837,175,15662,1.1050072614762898
+Require complete outcome window,15813,175,15638,1.1066843736166445
+Require complete observation and outcome,10174,136,10038,1.3367407116178494

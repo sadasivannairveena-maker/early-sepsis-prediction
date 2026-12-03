@@ -1,0 +1,7 @@
+Hospital,Model,Calibration intercept,Calibration slope
+Set A,Clinical logistic regression,0.6340161245746568,1.1441477497432702
+Set A,Regularized logistic regression,1.65958652052309,1.3954854870854883
+Set A,Regularized gradient boosting,0.15840030042972825,1.026589648139312
+Set B,Clinical logistic regression,-2.213742046350251,0.6258324775179526
+Set B,Regularized logistic regression,-3.2151993151658043,0.38411662450136147
+Set B,Regularized gradient boosting,0.7505647279340183,1.1653902698965073

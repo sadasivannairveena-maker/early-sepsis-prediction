@@ -1,0 +1,46 @@
+# Clinical data
+data/
+*.psv
+
+# Trained models
+models/
+*.joblib
+*.pkl
+
+# Python cache
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Notebook checkpoints
+.ipynb_checkpoints/
+
+# Virtual environments
+.venv/
+venv/
+
+# Local configuration and secrets
+.env
+.env.*
+credentials.json
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+
+# Patient-level audit outputs
+results/tables/iculos_misalignment.csv
+
+# Raw data archives
+*.zip
+
+# Temporary notebook versions
+01_project_setup*.ipynb
+
+# Generated execution logs
+*.log
+
+# Local development files
+.vscode/
+.idea/

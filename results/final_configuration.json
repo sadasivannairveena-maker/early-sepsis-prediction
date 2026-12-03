@@ -1,0 +1,19 @@
+{
+    "random_state": 42,
+    "primary_model": "Regularized logistic regression",
+    "selected_models": [
+        "Dummy classifier",
+        "Clinical logistic regression",
+        "Regularized logistic regression",
+        "Regularized gradient boosting"
+    ],
+    "use_sigmoid_calibration": false,
+    "selected_threshold": 0.008453048681522784,
+    "target_development_sensitivity": 0.8,
+    "model_selection_metric": "Mean validation average precision",
+    "calibration_selection_metric": "Out-of-fold log loss",
+    "development_patients": 12648,
+    "development_positives": 140,
+    "test_patients": 3163,
+    "test_positives": 35
+}

@@ -1,0 +1,4 @@
+Dataset,Patients,Positives,Negatives,Prevalence (%)
+Full dataset,15811,175,15636,1.1068243627854026
+Development,12648,140,12508,1.1068943706514864
+Test,3163,35,3128,1.1065444198545684

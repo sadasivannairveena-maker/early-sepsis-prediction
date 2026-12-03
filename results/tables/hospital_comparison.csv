@@ -1,0 +1,10 @@
+,Set A,Set B
+Original patients,20336.0,20000.0
+Eligible patients,15811.0,14818.0
+Retention rate (%),77.74881982690795,74.09
+Positive patients,175.0,88.0
+Negative patients,15636.0,14730.0
+Positive prevalence (%),1.1068243627854026,0.5938723174517478
+Incomplete observation windows,5637.0,897.0
+Incomplete observation windows (%),35.65239390297894,6.053448508570657
+Median recorded hours,42.0,42.0

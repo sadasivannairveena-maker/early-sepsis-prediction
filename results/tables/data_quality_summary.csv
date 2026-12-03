@@ -1,0 +1,11 @@
+,Patient count
+Total patients,20336
+Patients with fewer than 24 records,4499
+Patients with ICULOS misalignment,7497
+Patients with duplicate ICU hours,0
+Incomplete observation windows,7802
+Incomplete outcome windows,4128
+Patients with invalid labels,0
+Patients ever positive,1790
+Patients positive in hours 1–12,574
+Patients positive in hours 13–24,541

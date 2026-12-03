@@ -1,0 +1,65 @@
+{
+    "python_version": "3.13.18",
+    "operating_system": "Linux",
+    "dataset": "PhysioNet Challenge 2019",
+    "training_set": "Set A",
+    "random_state": 42,
+    "observation_window": [
+        1,
+        12
+    ],
+    "outcome_window": [
+        13,
+        24
+    ],
+    "minimum_records": 24,
+    "cohort_size": 15811,
+    "positive_patients": 175,
+    "candidate_features": 313,
+    "cross_validation_folds": 5,
+    "primary_model": "Regularized logistic regression",
+    "sigmoid_calibration": false,
+    "classification_threshold": 0.008453048681522784,
+    "bootstrap_iterations": 2000,
+    "timestamp_utc": "2026-12-02T23:27:07.315928+00:00",
+    "experiment_scope": "Internal and external validation",
+    "development_dataset": "PhysioNet 2019 Training Set A",
+    "external_validation_dataset": "PhysioNet 2019 Training Set B",
+    "set_a": {
+        "original_patients": 20336,
+        "eligible_patients": 15811,
+        "positive_patients": 175,
+        "development_patients": 12648,
+        "development_positives": 140,
+        "test_patients": 3163,
+        "test_positives": 35
+    },
+    "set_b": {
+        "original_patients": 20000,
+        "eligible_patients": 14818,
+        "positive_patients": 88,
+        "prevalence": 0.0059387231745174785,
+        "incomplete_observation_windows": 897
+    },
+    "external_validation_protocol": {
+        "model_refitting": false,
+        "preprocessing_refitting": false,
+        "external_recalibration": false,
+        "threshold_adjustment": false,
+        "external_model_selection": false
+    },
+    "validation_checks": {
+        "independent_set_a_cohort_verification": true,
+        "set_a_prediction_alignment": true,
+        "set_a_real_patient_leakage_tests": 100,
+        "set_b_real_patient_leakage_tests": 100,
+        "overlapping_patient_identifiers": 0
+    },
+    "uncertainty_analysis": {
+        "method": "Stratified patient-level bootstrap",
+        "iterations": 2000,
+        "confidence_level": 0.95
+    },
+    "sensitivity_analysis": "Frozen model evaluation by observation window completeness",
+    "last_updated_utc": "2026-12-03T00:17:57.591028+00:00"
+}

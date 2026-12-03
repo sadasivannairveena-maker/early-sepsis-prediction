@@ -1,0 +1,67 @@
+{
+    "primary_model": "Regularized logistic regression",
+    "candidate_features": 313,
+    "classification_threshold": 0.008453048681522784,
+    "internal_test": {
+        "patients": 3163,
+        "positives": 35,
+        "metrics": {
+            "ROC-AUC": 0.7370569967117282,
+            "PR-AUC (AP)": 0.06120940589274472,
+            "Brier score": 0.010766886196188022,
+            "Brier skill score": 0.01609375351744058,
+            "Log loss": 0.05623424219530285,
+            "Mean predicted risk": 0.011049388842926236,
+            "Observed prevalence": 0.011065444198545684
+        },
+        "operating_point": {
+            "Threshold": 0.008453048681522784,
+            "True positives": 29,
+            "False positives": 1575,
+            "True negatives": 1553,
+            "False negatives": 6,
+            "Sensitivity": 0.8285714285714286,
+            "Specificity": 0.49648337595907927,
+            "Precision": 0.01807980049875312,
+            "Alert rate": 0.5071134998419222
+        }
+    },
+    "external_test": {
+        "patients": 14818,
+        "positives": 88,
+        "metrics": {
+            "ROC-AUC": 0.5793525890267235,
+            "PR-AUC (AP)": 0.007947611974971493,
+            "Brier score": 0.005935128412047881,
+            "Brier skill score": -0.005365277089514731,
+            "Log loss": 0.036971697737230934,
+            "Mean predicted risk": 0.007941588653424932,
+            "Observed prevalence": 0.0059387231745174785
+        },
+        "operating_point": {
+            "Threshold": 0.008453048681522784,
+            "True positives": 31,
+            "False positives": 4096,
+            "True negatives": 10634,
+            "False negatives": 57,
+            "Sensitivity": 0.3522727272727273,
+            "Specificity": 0.721928038017651,
+            "Precision": 0.007511509571117034,
+            "Alert rate": 0.27851261978674585
+        }
+    },
+    "cross_hospital_difference": [
+        {
+            "Metric": "ROC-AUC difference",
+            "Estimate": -0.1577044076850047,
+            "95% CI lower": -0.2533074926798198,
+            "95% CI upper": -0.056854619357342595
+        },
+        {
+            "Metric": "AP difference",
+            "Estimate": -0.05326179391777323,
+            "95% CI lower": -0.13364041882542074,
+            "95% CI upper": -0.021587042288874148
+        }
+    ]
+}

@@ -1,0 +1,2 @@
+Threshold,True positives,False positives,True negatives,False negatives,Sensitivity,Specificity,Precision,Alert rate
+0.008453048681522784,31,4096,10634,57,0.3522727272727273,0.721928038017651,0.007511509571117034,0.27851261978674585

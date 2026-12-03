@@ -1,0 +1,7 @@
+Step,Patients retained,Patients excluded,Observed outcome positives,Positive rate (%)
+All patients,20336,0,541,2.6603068450039338
+At least 24 records,15837,4499,175,1.1050072614762898
+Valid labels and unique ICU hours,15837,0,175,1.1050072614762898
+At least one observation hour,15811,26,175,1.1068243627854026
+Complete outcome window,15811,0,175,1.1068243627854026
+No early positive label,15811,0,175,1.1068243627854026
