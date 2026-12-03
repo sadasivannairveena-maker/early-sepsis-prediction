@@ -9,6 +9,10 @@ The main focus is temporal leakage prevention, reproducible patient-level
 evaluation, class imbalance, missing clinical measurements, and
 generalization across hospitals.
 
+**Full report:** [Markdown](REPORT.md) | [PDF](REPORT.pdf)
+
+Repository: https://github.com/sadasivannairveena-maker/early-sepsis-prediction
+
 ## 1. Dataset
 
 The experiments use the publicly available PhysioNet/Computing in
@@ -61,7 +65,9 @@ Set A is divided into a stratified development set of 12,648
 patients and an independent internal test set of 3,163 patients.
 
 Five-fold stratified cross-validation is performed exclusively
-within the development set.
+within the development set (140 positives). The internal test set
+contains 35 positives. Set B is kept separate to evaluate transportability
+rather than increase the development sample.
 
 ## 4. Feature engineering
 
@@ -127,7 +133,12 @@ standardization and L2 regularization.
 The regularization parameter is C = 0.001.
 
 Model selection is based on development cross-validation,
-prioritizing average precision and considering overfitting.
+prioritizing average precision and considering overfitting. The selected
+logistic model and regularized boosting had similar mean validation ROC-AUC
+(0.7092 and 0.7091), but logistic regression had higher mean AP
+(0.0433 versus 0.0406), lower AP variability (SD 0.0105 versus 0.0222),
+and a smaller train–validation ROC-AUC gap (0.0846 versus 0.1814).
+These descriptive comparisons do not establish statistical superiority.
 
 Probability calibration and operating-threshold selection are
 performed using development data. The original probabilities
@@ -154,8 +165,18 @@ the internal outcome prevalence.
 Its internal ROC-AUC has a stratified bootstrap 95% confidence
 interval of approximately 0.650–0.818.
 
-External validation reveals a substantial reduction in
-discrimination and weaker calibration.
+The paired stratified bootstrap comparison against clinical logistic
+regression gives an internal ROC-AUC difference of 0.0982 (95% CI
+−0.0229 to 0.2137) and an AP difference of 0.0339 (95% CI −0.0050
+to 0.1141). Both intervals include zero; the higher point estimates
+do not establish superiority.
+
+External validation reveals a substantial reduction in discrimination
+and weaker calibration. Primary-model AP lift falls from 5.53× to
+1.34× relative to each cohort’s prevalence; this normalization does not
+make AP prevalence-invariant. On Set B, regularized boosting has higher
+ROC-AUC and AP than the primary model, and clinical logistic regression
+also has higher AP. The original model selection is retained.
 
 ![Internal and external performance](results/figures/internal_external_roc_pr.png)
 
@@ -190,6 +211,26 @@ does not establish cross-hospital generalizability.
 
 ![Cross-hospital missingness](results/figures/hospital_missingness_comparison.png)
 
+### Exploratory measurement-process ablation
+
+After examining external results, a sensitivity analysis removed 104
+explicit measurement-process features and disabled imputation missingness
+indicators, retaining 209 candidate features and the same C = 0.001.
+
+| Metric | Set A full | Set A reduced | Set B full | Set B reduced |
+|---|---:|---:|---:|---:|
+| ROC-AUC | 0.7371 | 0.6939 | 0.5794 | 0.6441 |
+| AP lift | 5.53× | 5.37× | 1.34× | 1.52× |
+
+The reduced representation improves external ranking point estimates
+but worsens Brier score and log loss in both cohorts. This is consistent
+with hospital-specific measurement patterns, not proof of causation.
+Remaining features can still indirectly encode measurement patterns.
+The analysis is post-hoc, has no paired uncertainty intervals for the
+ablation differences, and does not change the primary model.
+
+![Measurement-process ablation](results/figures/measurement_process_ablation.png)
+
 ## 8. Limitations
 
 - The requirement for at least 24 hourly records introduces
@@ -216,6 +257,7 @@ clinical deployment.
 
     early-sepsis-prediction/
     ├── README.md
+    ├── REPORT.md
     ├── REPORT.pdf
     ├── requirements.txt
     ├── .gitignore
@@ -296,7 +338,8 @@ occur across operating systems and numerical library versions.
 
 ### Reproducibility verification
 
-The complete notebook was executed from an isolated project
+The original analysis notebook (before the additional sensitivity
+analyses) was executed from an isolated project
 directory without previously generated datasets, features,
 models or experimental results.
 
@@ -308,6 +351,12 @@ models or experimental results.
 - Dependency installation and automated tests were also
   verified in a fresh virtual environment.
 
+The additional paired bootstrap and ablation analyses were executed
+separately in the working environment, including verification against
+saved original predictions. They have been integrated into the portable
+notebook, but a full clean execution of this revised version has not
+yet been verified.
+
 Execution times may vary depending on hardware and network
 conditions.
 
@@ -315,7 +364,7 @@ conditions.
 
 The complete methodological discussion, experimental findings,
 uncertainty analysis and interpretation are provided in
-[REPORT.pdf](REPORT.pdf).
+[REPORT.md](REPORT.md) and [REPORT.pdf](REPORT.pdf).
 
 Aggregate experimental results are available in
 [results/tables](results/tables), with visualizations in
@@ -333,3 +382,7 @@ https://doi.org/10.1097/CCM.0000000000004145
 
 ChatGPT was used to assist with debugging,
 methodological discussion and documentation during the project.
+Examples include using actual ICULOS rather than row positions to
+define windows, and evaluating class weighting rather than assuming
+it improves performance. The final unweighted model was selected
+using development results.
